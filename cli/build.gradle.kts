@@ -13,5 +13,9 @@ java {
 }
 
 application {
-    mainClass = "com.nerixgo.coffeeshare.Main"
+    mainClass = "com.nerixgo.coffeeshare.cli.Main"
+}
+
+dependencies {
+    implementation(project(":core"))
 }
