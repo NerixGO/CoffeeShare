@@ -19,3 +19,7 @@ application {
 dependencies {
     implementation(project(":core"))
 }
+
+tasks.withType<JavaCompile>().configureEach {
+    options.compilerArgs.addAll(listOf("-Xlint:all", "-Werror"))
+}
