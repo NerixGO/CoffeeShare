@@ -1,14 +1,18 @@
 package com.nerixgo.coffeeshare.cli;
 
 import com.nerixgo.coffeeshare.core.Version;
+import picocli.CommandLine;
+import picocli.CommandLine.Command;
 
-public class Main {
+@Command(name = "coffeeshare", version = "coffeeshare " + Version.VALUE, mixinStandardHelpOptions = true, subcommands = {SendCommand.class, ReceiveCommand.class})
+public class Main implements Runnable {
+
+    @Override
+    public void run() {
+        System.out.println("Hello from CoffeeShare");
+    }
+
     public static void main(String[] args) {
-        if (args.length > 0 && (args[0].equals("--version") || args[0].equals("-v"))) {
-            System.out.println("coffeeshare " + Version.VALUE);
-            return;
-        }
-
-        System.out.println("args: " + args.length + ", Hello, World!");
+        new CommandLine(new Main()).execute(args);
     }
 }
