@@ -11,7 +11,8 @@ public class ReceiveCommand implements Runnable {
     public void run() {
         Receiver receiver = new Receiver();
 
-        System.out.println("Trying port 5000...\n");
+        System.out.println("Waiting on port 5000...");
+
         try {
             receiver.receive(5000);
         } catch (IOException e) {
