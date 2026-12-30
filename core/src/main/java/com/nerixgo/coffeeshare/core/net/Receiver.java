@@ -12,14 +12,10 @@ public final class Receiver {
 
             InputStream in = client.getInputStream();
 
-            System.out.print("> ");
             int b = in.read();
 
             while (b != -1) {
                 System.out.print((char) b);
-                if (b == '\n') {
-                    System.out.print("> ");
-                }
                 b = in.read();
             }
 
